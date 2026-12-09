@@ -1,0 +1,15 @@
+# Python / notebook files
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Private or source data (do not commit private student records)
+*.xlsx
+*.xls
+*.csv
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,20 @@
+{
+    "total_students": 1000,
+    "average_math": 66.089,
+    "average_reading": 69.169,
+    "average_writing": 68.054,
+    "gender_distribution": {
+        "female": 518,
+        "male": 482
+    },
+    "score_averages": {
+        "math": 66.089,
+        "reading": 69.169,
+        "writing": 68.054
+    },
+    "model_metrics": {
+        "mae": 3.2002724521206694,
+        "rmse": 3.861479177368004,
+        "r2": 0.9381328994057506
+    }
+}

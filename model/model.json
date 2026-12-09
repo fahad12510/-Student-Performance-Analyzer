@@ -1,0 +1,149 @@
+{
+    "model_name": "Student Performance Linear Regression",
+    "target": "writing score",
+    "intercept": 7.999135609114916,
+    "coefficients": [
+        -5.833113139192263,
+        0.22341788618112324,
+        0.8589248313358635,
+        2.0224159394261743,
+        -1.2659745168769703,
+        1.3446219879067798,
+        -1.4463286495343997,
+        1.221973761929351,
+        -0.3169053794964967,
+        -1.4651848327207204,
+        0.38218332401449967,
+        -3.510393078181695,
+        0.29092514887362564,
+        0.6561679187934493
+    ],
+    "feature_metadata": [
+        {
+            "type": "categorical",
+            "column": "gender",
+            "category": "male"
+        },
+        {
+            "type": "categorical",
+            "column": "race/ethnicity",
+            "category": "group B"
+        },
+        {
+            "type": "categorical",
+            "column": "race/ethnicity",
+            "category": "group C"
+        },
+        {
+            "type": "categorical",
+            "column": "race/ethnicity",
+            "category": "group D"
+        },
+        {
+            "type": "categorical",
+            "column": "race/ethnicity",
+            "category": "group E"
+        },
+        {
+            "type": "categorical",
+            "column": "parental level of education",
+            "category": "bachelor's degree"
+        },
+        {
+            "type": "categorical",
+            "column": "parental level of education",
+            "category": "high school"
+        },
+        {
+            "type": "categorical",
+            "column": "parental level of education",
+            "category": "master's degree"
+        },
+        {
+            "type": "categorical",
+            "column": "parental level of education",
+            "category": "some college"
+        },
+        {
+            "type": "categorical",
+            "column": "parental level of education",
+            "category": "some high school"
+        },
+        {
+            "type": "categorical",
+            "column": "lunch",
+            "category": "standard"
+        },
+        {
+            "type": "categorical",
+            "column": "test preparation course",
+            "category": "none"
+        },
+        {
+            "type": "numeric",
+            "column": "math score"
+        },
+        {
+            "type": "numeric",
+            "column": "reading score"
+        }
+    ],
+    "categorical_features": [
+        "gender",
+        "race/ethnicity",
+        "parental level of education",
+        "lunch",
+        "test preparation course"
+    ],
+    "numerical_features": [
+        "math score",
+        "reading score"
+    ],
+    "categories": {
+        "gender": [
+            "female",
+            "male"
+        ],
+        "race/ethnicity": [
+            "group A",
+            "group B",
+            "group C",
+            "group D",
+            "group E"
+        ],
+        "parental level of education": [
+            "associate's degree",
+            "bachelor's degree",
+            "high school",
+            "master's degree",
+            "some college",
+            "some high school"
+        ],
+        "lunch": [
+            "free/reduced",
+            "standard"
+        ],
+        "test preparation course": [
+            "completed",
+            "none"
+        ]
+    },
+    "performance_categories": {
+        "needs_improvement": [
+            0,
+            49
+        ],
+        "average": [
+            50,
+            69
+        ],
+        "good": [
+            70,
+            84
+        ],
+        "excellent": [
+            85,
+            100
+        ]
+    }
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Performance Analyzer using a trained machine learning model.">
+  <title>Student Performance Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">SA</span><span>Student<span class="brand-light">Analyzer</span></span></a>
+    <span class="top-note"><span class="status-dot"></span> ML-powered insights</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">ACADEMIC INTELLIGENCE</p>
+        <h1>Student Performance<br><span>Analyzer</span></h1>
+        <p class="hero-copy">Explore exam trends and estimate a student's writing score using your trained machine learning model.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="art-circle">↗</div><div class="art-bars"><i></i><i></i><i></i><i></i><i></i></div></div>
+    </section>
+
+    <section class="section-heading">
+      <div><p class="eyebrow">OVERVIEW</p><h2>Dataset snapshot</h2></div>
+      <span class="muted small" id="data-status">Loading dashboard data…</span>
+    </section>
+    <section class="stats-grid">
+      <article class="stat-card"><span class="stat-label">Total students</span><strong id="total-students">—</strong><span class="stat-foot">Records in cleaned dataset</span></article>
+      <article class="stat-card"><span class="stat-label">Average math</span><strong id="avg-math">—</strong><span class="stat-foot">Out of 100 marks</span></article>
+      <article class="stat-card"><span class="stat-label">Average reading</span><strong id="avg-reading">—</strong><span class="stat-foot">Out of 100 marks</span></article>
+      <article class="stat-card"><span class="stat-label">Average writing</span><strong id="avg-writing">—</strong><span class="stat-foot">Out of 100 marks</span></article>
+    </section>
+
+    <section class="charts-grid">
+      <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">SUBJECT COMPARISON</p><h3>Average exam scores</h3></div></div><div class="chart-wrap"><canvas id="scores-chart"></canvas></div></article>
+      <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">STUDENT PROFILE</p><h3>Gender distribution</h3></div></div><div class="chart-wrap doughnut-wrap"><canvas id="gender-chart"></canvas></div></article>
+    </section>
+
+    <section class="section-heading prediction-heading">
+      <div><p class="eyebrow">MACHINE LEARNING</p><h2>Predict student performance</h2><p class="muted">Enter the same features used when training the model in Google Colab.</p></div>
+      <span class="model-pill" id="model-status">Model loading…</span>
+    </section>
+
+    <section class="prediction-layout">
+      <form class="panel prediction-form" id="prediction-form" novalidate>
+        <div class="form-title"><div class="number-icon">01</div><div><h3>Student information</h3><p class="muted small">Select the student's background details.</p></div></div>
+        <div class="form-grid">
+          <label>Gender<select id="gender" required><option value="">Select gender</option><option>female</option><option>male</option></select></label>
+          <label>Race / ethnicity<select id="race" required><option value="">Select group</option><option>group A</option><option>group B</option><option>group C</option><option>group D</option><option>group E</option></select></label>
+          <label class="full">Parental level of education<select id="parent-education" required><option value="">Select education</option><option>some high school</option><option>high school</option><option>some college</option><option>associate's degree</option><option>bachelor's degree</option><option>master's degree</option></select></label>
+          <label>Lunch type<select id="lunch" required><option value="">Select lunch type</option><option>standard</option><option>free/reduced</option></select></label>
+          <label>Test preparation<select id="preparation" required><option value="">Select status</option><option>completed</option><option>none</option></select></label>
+        </div>
+        <div class="form-title score-title"><div class="number-icon">02</div><div><h3>Previous exam scores</h3><p class="muted small">Enter marks between 0 and 100.</p></div></div>
+        <div class="form-grid">
+          <label>Math score<input id="math-score" type="number" min="0" max="100" step="1" placeholder="e.g. 85" required></label>
+          <label>Reading score<input id="reading-score" type="number" min="0" max="100" step="1" placeholder="e.g. 90" required></label>
+        </div>
+        <button class="primary-button" type="submit">Predict writing score <span>→</span></button>
+        <p class="form-error" id="form-error" role="alert"></p>
+      </form>
+
+      <aside class="panel result-panel">
+        <p class="eyebrow">PREDICTION RESULT</p>
+        <div class="result-empty" id="result-empty"><div class="target-icon">◎</div><h3>Your result will appear here</h3><p>Complete the student information and select Predict to estimate the writing score.</p></div>
+        <div class="result-content hidden" id="result-content">
+          <p class="muted small">Predicted writing score</p>
+          <div class="score-display"><strong id="predicted-score">—</strong><span>/ 100</span></div>
+          <div class="result-category" id="result-category">—</div>
+          <div class="meter"><span id="score-meter"></span></div>
+          <p class="result-note" id="result-note"></p>
+          <p class="disclaimer">This is an estimate from a model trained on historical dataset patterns, not a guaranteed exam result.</p>
+        </div>
+      </aside>
+    </section>
+
+    <footer><span>Student Performance Analyzer</span><span>Built with Python · Scikit-learn · JavaScript</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
